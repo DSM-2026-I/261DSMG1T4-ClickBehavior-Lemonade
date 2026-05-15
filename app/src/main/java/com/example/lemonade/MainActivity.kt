@@ -6,7 +6,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -35,9 +35,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -70,21 +70,21 @@ fun LemonadeAppCenterTopBar(barTitle: String){
 }
 
 @Composable
-fun LemonadeApp(modifier: Modifier = Modifier){
+fun LemonadeApp(modifier: Modifier = Modifier){ //pantalla principal
     var currentStep by remember { mutableStateOf(1) } // 1 to 4
     var squeezeCount by remember { mutableStateOf(0) } // (2..4).random
 
     Scaffold (
         modifier = modifier.fillMaxSize(),
-        topBar = { LemonadeAppCenterTopBar("Lemonade") }
+        topBar = { LemonadeAppCenterTopBar("Lemonade") } //barra superior
     ){ innerPadding ->
         Surface (
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding),
-                //.background(MaterialTheme.colorScheme.tertiaryContainer),
-           //color = MaterialTheme.colorScheme.background
-        ){
+                .padding(innerPadding)
+                .background(MaterialTheme.colorScheme.tertiaryContainer),
+            color = MaterialTheme.colorScheme.background
+        ){ // resto de la pantalla
             when (currentStep) {
                 1 -> {
                     LemonImageAndText(
@@ -145,39 +145,34 @@ fun LemonImageAndText(
 ){
     Box(
         modifier = modifier
-            //.clip(RoundedCornerShape(16.dp))
     ){
         Column (
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
             modifier = modifier.fillMaxSize()
         ){
-            TextButton(
+            Button(
                 onClick = onImageClick,
-                shape = RectangleShape
+                shape = RoundedCornerShape(dimensionResource(R.dimen.button_corner_radius)),
+                colors = ButtonDefaults.buttonColors(Color(0xFFC3ECD2))
             ) {
-                Column (
-                    horizontalAlignment = Alignment.CenterHorizontally
-                ){
-                    Image(
-                        painter = painterResource(drawableResourceId),
-                        contentDescription = stringResource(contentDescriptionResourceId),
-                        modifier = modifier
-                            .clip(RoundedCornerShape(15.dp))
-                            .background(Color(0xFFB5EAC8))
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = stringResource(textLabelResourceId),
-                        fontSize = 18.sp
-                    )
-                }
+                Image(
+                    painter = painterResource(drawableResourceId),
+                    contentDescription = stringResource(contentDescriptionResourceId),
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.button_interior_padding))
+                )
             }
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.padding_vertical)))
+            Text(
+                text = stringResource(textLabelResourceId),
+                style = MaterialTheme.typography.bodyLarge
+            )
         }
     }
 }
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, showSystemUi = true)
 @Composable
 fun GreetingPreview() {
     LemonadeTheme {
